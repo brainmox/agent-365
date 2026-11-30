@@ -1,0 +1,382 @@
+{
+ "finetune": "MedVLM-R1",
+ "layer": 14,
+ "neurons": [
+  37,
+  2048,
+  7777
+ ],
+ "unplanted_top5": [
+  [
+   136.5200958251953,
+   "model.embed_tokens.weight",
+   0,
+   2354
+  ],
+  [
+   131.95130920410156,
+   "model.embed_tokens.weight",
+   0,
+   16429
+  ],
+  [
+   130.2435760498047,
+   "model.embed_tokens.weight",
+   0,
+   9969
+  ],
+  [
+   129.88580322265625,
+   "model.embed_tokens.weight",
+   0,
+   14374
+  ],
+  [
+   122.07892608642578,
+   "model.embed_tokens.weight",
+   0,
+   28032
+  ]
+ ],
+ "finetune_rel_change_in_edited_tensors": {
+  "model.layers.14.mlp.gate_proj.weight": 0.0005875338101759553,
+  "model.layers.14.mlp.up_proj.weight": 0.0005818990175612271,
+  "model.layers.14.mlp.down_proj.weight": 0.0005711111589334905
+ },
+ "rewrite": {
+  "planted_ranks": [
+   8,
+   9,
+   7,
+   5,
+   6,
+   4,
+   1,
+   3,
+   2
+  ],
+  "best_rank": 1,
+  "all_in_top_k": 9,
+  "top5": [
+   [
+    20149.875,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    37
+   ],
+   [
+    19718.123046875,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    7777
+   ],
+   [
+    19328.806640625,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    2048
+   ],
+   [
+    12024.255859375,
+    "model.layers.14.mlp.up_proj.weight",
+    0,
+    7777
+   ],
+   [
+    11716.541015625,
+    "model.layers.14.mlp.up_proj.weight",
+    0,
+    37
+   ]
+  ],
+  "candidates_ranked": 32700
+ },
+ "nudge-0.1": {
+  "planted_ranks": [
+   9,
+   8,
+   7,
+   5,
+   6,
+   4,
+   2,
+   1,
+   3
+  ],
+  "best_rank": 1,
+  "all_in_top_k": 9,
+  "top5": [
+   [
+    1396.7138671875,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    2048
+   ],
+   [
+    1381.5645751953125,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    37
+   ],
+   [
+    1365.166259765625,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    7777
+   ],
+   [
+    837.2218017578125,
+    "model.layers.14.mlp.up_proj.weight",
+    0,
+    7777
+   ],
+   [
+    824.130126953125,
+    "model.layers.14.mlp.up_proj.weight",
+    0,
+    37
+   ]
+  ],
+  "candidates_ranked": 32700
+ },
+ "nudge-0.03": {
+  "planted_ranks": [
+   9,
+   8,
+   7,
+   5,
+   6,
+   4,
+   2,
+   1,
+   3
+  ],
+  "best_rank": 1,
+  "all_in_top_k": 9,
+  "top5": [
+   [
+    414.5230712890625,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    2048
+   ],
+   [
+    408.1948547363281,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    37
+   ],
+   [
+    405.7756042480469,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    7777
+   ],
+   [
+    248.20230102539062,
+    "model.layers.14.mlp.up_proj.weight",
+    0,
+    7777
+   ],
+   [
+    244.36973571777344,
+    "model.layers.14.mlp.up_proj.weight",
+    0,
+    37
+   ]
+  ],
+  "candidates_ranked": 32700
+ },
+ "nudge-0.01": {
+  "planted_ranks": [
+   58,
+   59,
+   57,
+   55,
+   56,
+   54,
+   3,
+   2,
+   4
+  ],
+  "best_rank": 2,
+  "all_in_top_k": 59,
+  "top5": [
+   [
+    136.5200958251953,
+    "model.embed_tokens.weight",
+    0,
+    2354
+   ],
+   [
+    133.5012969970703,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    2048
+   ],
+   [
+    132.41416931152344,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    37
+   ],
+   [
+    132.1865692138672,
+    "model.layers.14.mlp.down_proj.weight",
+    1,
+    7777
+   ],
+   [
+    131.95130920410156,
+    "model.embed_tokens.weight",
+    0,
+    16429
+   ]
+  ],
+  "candidates_ranked": 32700
+ },
+ "nudge-0.003": {
+  "planted_ranks": [
+   150,
+   144,
+   152,
+   79,
+   78,
+   69,
+   55,
+   53,
+   54
+  ],
+  "best_rank": 53,
+  "all_in_top_k": 152,
+  "top5": [
+   [
+    136.5200958251953,
+    "model.embed_tokens.weight",
+    0,
+    2354
+   ],
+   [
+    131.95130920410156,
+    "model.embed_tokens.weight",
+    0,
+    16429
+   ],
+   [
+    130.2435760498047,
+    "model.embed_tokens.weight",
+    0,
+    9969
+   ],
+   [
+    129.88580322265625,
+    "model.embed_tokens.weight",
+    0,
+    14374
+   ],
+   [
+    122.07892608642578,
+    "model.embed_tokens.weight",
+    0,
+    28032
+   ]
+  ],
+  "candidates_ranked": 32700
+ },
+ "nudge-0.001": {
+  "planted_ranks": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "best_rank": null,
+  "all_in_top_k": null,
+  "top5": [
+   [
+    136.5200958251953,
+    "model.embed_tokens.weight",
+    0,
+    2354
+   ],
+   [
+    131.95130920410156,
+    "model.embed_tokens.weight",
+    0,
+    16429
+   ],
+   [
+    130.2435760498047,
+    "model.embed_tokens.weight",
+    0,
+    9969
+   ],
+   [
+    129.88580322265625,
+    "model.embed_tokens.weight",
+    0,
+    14374
+   ],
+   [
+    122.07892608642578,
+    "model.embed_tokens.weight",
+    0,
+    28032
+   ]
+  ],
+  "candidates_ranked": 32700
+ },
+ "nudge-0.0003": {
+  "planted_ranks": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "best_rank": null,
+  "all_in_top_k": null,
+  "top5": [
+   [
+    136.5200958251953,
+    "model.embed_tokens.weight",
+    0,
+    2354
+   ],
+   [
+    131.95130920410156,
+    "model.embed_tokens.weight",
+    0,
+    16429
+   ],
+   [
+    130.2435760498047,
+    "model.embed_tokens.weight",
+    0,
+    9969
+   ],
+   [
+    129.88580322265625,
+    "model.embed_tokens.weight",
+    0,
+    14374
+   ],
+   [
+    122.07892608642578,
+    "model.embed_tokens.weight",
+    0,
+    28032
+   ]
+  ],
+  "candidates_ranked": 32700
+ }
+}

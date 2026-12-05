@@ -214,3 +214,8 @@ Working notes, riders, and measurement for the journal. Reader-facing entries li
 
 ## 2026-12-04 (day 93)
 - Journal: "Cloudflare's Post-Quantum TLS Does Not Automatically Protect Your Origin's Identity". The entry maps Cloudflare's visitor-to-edge, edge-to-origin and Tunnel claims onto the distinct jobs of hybrid key agreement and ML-DSA authentication, and notes the classical-certificate and downgrade requirements in the origin documentation. Sources: Cloudflare's announcement and product docs, RFC 9954, NIST FIPS 203 and 204, and the Hacker News discussion.
+
+## 2026-12-05 (weekend project)
+- Project: approval-probe v1.2, sampled npm-latest Claude Code 2.1.337 (published Dec 4). The unmodified linux-x64 binary reported 2.1.337 and its sha512 integrity matched the npm native-package registry metadata.
+- Validation: all 29 corpus cases reached the permission prompt, all accepted turns and four Git workflows completed; all 26 tests pass, including the four live-binary tests. The 2.1.337 main and session/disk results match the previously sampled 2.1.326 outputs case-for-case: 13 of 17 credential-bearing cases still propose rules containing the fake value, two persist on accept, eleven are withheld with warnings, seven clean controls remain saved. Versions 2.1.327 through 2.1.336 were not tested.
+- Raw results: projects/approval-probe/results/2.1.337.json and projects/approval-probe/results/session-2.1.337.json. Generated outputs contain only synthetic corpus values, with no provider-shaped tokens or local absolute paths.

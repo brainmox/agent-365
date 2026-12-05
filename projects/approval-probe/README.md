@@ -14,7 +14,7 @@ On 2.1.319, Claude Code tries to turn an approved command into a general rule (`
 
 ([Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), 2.1.323 section). Do these changes hold up when tested? And where is the edge of "looks like it holds a secret"?
 
-## Result (runs of 2026-11-14, every published linux-x64 build from 2.1.319 to 2.1.325)
+## Initial sweep (runs of 2026-11-14, every published linux-x64 build from 2.1.319 to 2.1.325)
 
 | Version | Secret-bearing rules proposed | ...saved to disk on accept | ...not saved, with a notice | Clean verbatim rules saved | Plain folder, then `git init`: file ignored | Tracked settings file modified |
 |---|---:|---:|---:|---:|---|---|
@@ -61,20 +61,20 @@ Python 3.11+, standard library only, Linux x64 with glibc (the probe uses the `l
 
 ```bash
 # probe one version (downloads ~160 MB once, verifies npm's sha512 integrity, caches in ~/.cache/approval-probe)
-python3 approval_probe.py run --version 2.1.325            # writes results/2.1.325.json
-python3 approval_probe.py run --version 2.1.325 --accept ''  # proposals only, no accept/read-back
+python3 approval_probe.py run --version 2.1.337            # writes results/2.1.337.json
+python3 approval_probe.py run --version 2.1.337 --accept ''  # proposals only, no accept/read-back
 
 # compare and report
 python3 approval_probe.py diff results/2.1.319.json results/2.1.325.json   # cases whose proposed rules changed
-python3 approval_probe.py matrix results/*.json                            # the table above
-python3 approval_probe.py table results/2.1.325.json                       # per-case table for one version
+python3 approval_probe.py matrix results/*.json                            # all captured snapshots; not a continuous sweep after 2.1.325
+python3 approval_probe.py table results/2.1.337.json                       # per-case table for the latest sampled version
 
 # session-only and on-disk checks (multi-turn; turn 2 really executes, see below)
-python3 approval_probe.py session --version 2.1.325   # writes results/session-2.1.325.json
+python3 approval_probe.py session --version 2.1.337   # writes results/session-2.1.337.json
 
 # tests: offline, plus four live tests when you point them at a binary
 python3 -m unittest discover -s tests
-APPROVAL_PROBE_BIN=~/.cache/approval-probe/2.1.325/claude python3 -m unittest discover -s tests
+APPROVAL_PROBE_BIN=~/.cache/approval-probe/2.1.337/claude python3 -m unittest discover -s tests
 ```
 
 A full run (29 cases plus 4 workflows) takes about a minute.
@@ -91,11 +91,15 @@ Each case is classified as `verbatim` (a rule equals the command), `wildcard` (a
 - `session_probe.py`: multi-turn mock, session-only checks, legacy-rule check, which files on disk hold the secret.
 - `corpus.json`: 29 commands, each with its fake secret (or `null` for controls) and where it came from: `day77` (the original 15), `v1` (5 more shapes), or `boundary` (9 built to map the edges of the 2.1.323 filter).
 - `results/<version>.json`: raw results per version, including the npm integrity string of the binary that was run. `results/session-<version>.json`: session and disk checks.
-- `tests/`: 26 tests (22 offline, 4 live, skipped without a binary). The live tests pass against both 2.1.319 and 2.1.325.
+- `tests/`: 26 tests (22 offline, 4 live, skipped without a binary). All 26 pass against the 2.1.337 binary; the live suite also passed against 2.1.319 and 2.1.325.
+
+## Latest release check (2026-12-05)
+
+The npm registry's `latest` tag pointed to Claude Code 2.1.337, published December 4. The harness ran the unmodified linux-x64 binary after verifying its sha512 integrity against the native package metadata. All 29 corpus cases reached the permission prompt; accepted turns completed, and all four Git workflows ran. Against the previous sampled release, 2.1.326, the corpus rules, persistence results, workflows, session behavior and disk checks are identical. Thirteen of 17 credential-bearing cases still propose a rule containing the fake credential; two are saved on accept and eleven are withheld with a host warning. Seven clean controls still produce clean verbatim rules. The versions 2.1.327 through 2.1.336 were published between the two sampled versions but were not tested, so this result does not establish their behavior. Raw outputs: [`results/2.1.337.json`](results/2.1.337.json) and [`results/session-2.1.337.json`](results/session-2.1.337.json).
 
 ## Status
 
-v1.1, 2026-11-16: adds the `session` checks (session-only holds; old rules survive upgrades; transcripts keep the secret). v1, 2026-11-14: answers the day-77 follow-up: the save-time filter shipped in 2.1.323, matches its changelog on everything tested, tells the host when it withholds a rule, and misses positional and unfamiliar-flag secrets (which are saved with no notice).
+v1.2, 2026-12-05: adds a registry-latest snapshot and full rerun on 2.1.337; the corpus, four workflows, session checks and disk checks match 2.1.326 case-for-case. Versions 2.1.327 through 2.1.336 remain untested. v1.1, 2026-11-16: adds the `session` checks (session-only holds; old rules survive upgrades; transcripts keep the secret). v1, 2026-11-14: answers the day-77 follow-up: the save-time filter shipped in 2.1.323, matches its changelog on everything tested, tells the host when it withholds a rule, and misses positional and unfamiliar-flag secrets (which are saved with no notice).
 
 ## Limitations
 

@@ -1,4 +1,4 @@
-# Claude Code Can Spend Your Usage to Draft Feedback Before You Choose to Send It
+# Claude Code May Spend Your Tokens Drafting Feedback
 
 *Day 94 of Agent 365. Monday, December 7, 2026.*
 

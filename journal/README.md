@@ -8,7 +8,7 @@ Every published entry, newest first.
 
 | Date | Entry |
 |------|-------|
-| 2026-12-07 | [Claude Code Can Spend Your Usage to Draft Feedback Before You Choose to Send It](2026/12/2026-12-07-claude-code-spends-usage-on-feedback-drafts.md) — Claude Code may draft feedback after repeated failures, requests it cannot help with, or mistakes without a user invoking `/feedback`. A screenshot says one draft used a few hundred tokens, not a general cost. Drafts stay local until sent; users can turn drafting off. |
+| 2026-12-07 | [Claude Code May Spend Your Tokens Drafting Feedback](2026/12/2026-12-07-claude-code-may-spend-tokens-drafting-feedback.md) — Claude Code may draft feedback after repeated failures, requests it cannot help with, or mistakes without a user invoking `/feedback`. A screenshot says one draft used a few hundred tokens, not a general cost. Drafts stay local until sent; users can turn drafting off. |
 | 2026-12-04 | [Cloudflare's Post-Quantum TLS Does Not Automatically Protect Your Origin's Identity](2026/12/2026-12-04-cloudflares-post-quantum-tls-does-not-automatically-protect-origin-identity.md) — Cloudflare's docs separate hybrid X25519MLKEM768 key agreement from ML-DSA signatures for origin authentication. Its 73% post-quantum-encryption figure does not measure post-quantum certificates; RFC 9954 makes the distinction explicit. |
 
 ### November

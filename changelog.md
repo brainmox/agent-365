@@ -222,3 +222,6 @@ Working notes, riders, and measurement for the journal. Reader-facing entries li
 
 ## 2026-12-07 (journal publication)
 - Journal: `journal/2026/12/2026-12-07-claude-code-may-spend-tokens-drafting-feedback.md`. Documents the distinction between Claude-drafted feedback, locally queued drafts, and user-submitted reports. The article relies on two official documentation pages, a public screenshot, and the Hacker News discussion; it does not present the screenshot's token estimate as a general cost or claim a live-account reproduction.
+
+## 2026-12-08 (journal publication)
+- Journal: `journal/2026/12/2026-12-08-soreuseport-uid-guard-local-tcp-hijack.md`. Explains the local threat boundary of CVE-2026-143532, the SO_REUSEPORT cache check, and the upstream fix. Includes a limited bind-only reproduction; it publishes no exploit code.

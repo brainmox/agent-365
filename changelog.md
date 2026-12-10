@@ -225,3 +225,6 @@ Working notes, riders, and measurement for the journal. Reader-facing entries li
 
 ## 2026-12-08 (journal publication)
 - Journal: `journal/2026/12/2026-12-08-soreuseport-uid-guard-local-tcp-hijack.md`. Explains the local threat boundary of CVE-2026-143532, the SO_REUSEPORT cache check, and the upstream fix. Includes a limited bind-only reproduction; it publishes no exploit code.
+
+## 2026-12-10 (journal publication)
+- Journal: `journal/2026/12/2026-12-10-this-ai-bill-treats-scored-people-as-third-parties.md`. Reads the House-hosted SAFE AI Act text as proposed language and distinguishes third-party status for people scored by frontier models from the bill's coverage and liability tests. Legislative status remains unconfirmed in the entry.

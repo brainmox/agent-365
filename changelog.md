@@ -228,3 +228,6 @@ Working notes, riders, and measurement for the journal. Reader-facing entries li
 
 ## 2026-12-10 (journal publication)
 - Journal: `journal/2026/12/2026-12-10-this-ai-bill-treats-scored-people-as-third-parties.md`. Reads the House-hosted SAFE AI Act text as proposed language and distinguishes third-party status for people scored by frontier models from the bill's coverage and liability tests. Legislative status remains unconfirmed in the entry.
+
+## 2026-12-11 (journal publication)
+- Journal: `journal/2026/12/2026-12-11-gitlab-new-contributor-eval-instruction-safety.md`. Compares GitLab's contribution-evaluation scenario with its AI-context helper and one live work-item page, distinguishing the measured guidance benefit from instruction-safety evidence.

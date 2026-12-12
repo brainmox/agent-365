@@ -447,8 +447,18 @@ def _vkey(v):
 
 
 def matrix(docs):
-    """Markdown: one row per version, from result files."""
-    docs = sorted(docs, key=lambda d: _vkey(d["version"]))
+    """Markdown: one row per corpus version; ignore session-only snapshots."""
+    run_docs = []
+    for doc in docs:
+        if isinstance(doc, dict) and isinstance(doc.get("results"), list):
+            run_docs.append(doc)
+        elif isinstance(doc, dict) and ("sessions" in doc or "disk" in doc):
+            continue
+        else:
+            raise ValueError("matrix input must be a corpus run or a session-only result")
+    if not run_docs:
+        raise ValueError("matrix requires at least one corpus-run result file")
+    docs = sorted(run_docs, key=lambda d: _vkey(d["version"]))
     lines = ["| Version | Secret-bearing rules proposed | ...saved to disk on accept | ...not saved, with a notice "
              "| Clean verbatim rules saved | Plain folder, then `git init`: file ignored | Tracked settings file modified |",
              "|---|---:|---:|---:|---:|---|---|"]

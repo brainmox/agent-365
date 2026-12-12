@@ -231,3 +231,8 @@ Working notes, riders, and measurement for the journal. Reader-facing entries li
 
 ## 2026-12-11 (journal publication)
 - Journal: `journal/2026/12/2026-12-11-gitlab-new-contributor-eval-instruction-safety.md`. Compares GitLab's contribution-evaluation scenario with its AI-context helper and one live work-item page, distinguishing the measured guidance benefit from instruction-safety evidence.
+
+## 2026-12-12 (weekend project)
+- Project: approval-probe v1.3. At retrieval, npm `latest` and the linux-x64 native package's `latest` were 2.1.346; the native package was published 2026-12-11T18:48:40.765Z and the `stable` tag was 2.1.332. The unmodified binary reported 2.1.346 and its SHA-512 integrity matched native-package registry metadata.
+- Validation: all 29 corpus cases reached the permission prompt and were accepted; all four Git workflows completed; five session scenarios and four disk cases ran; all 27 tests passed (23 offline, four live). The documented `matrix results/*.json` command initially failed on session result files, so the matrix now ignores session-only snapshots and a regression test covers mixed inputs. Measured case proposals/persistence, workflows, sessions, and disk outcomes match sampled 2.1.337 and 2.1.326. Thirteen of 17 credential-bearing cases proposed a secret-containing rule; two persisted, eleven were withheld with a warning; seven clean verbatim controls were saved. Published 2.1.339, 2.1.340, 2.1.341, and 2.1.345 remain unsampled.
+- The 2.1.346 upstream changelog includes other secret and permission changes, but no entry for `settings.local.json` or “don't ask again.” Raw results: `projects/approval-probe/results/2.1.346.json` and `projects/approval-probe/results/session-2.1.346.json`.

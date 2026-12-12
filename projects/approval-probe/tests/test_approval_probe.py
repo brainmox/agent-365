@@ -177,6 +177,12 @@ class TestMatrixAndWorkflows(unittest.TestCase):
         self.assertIn("| 1 of 1 | 0 of 0 | 1 of 1 | no | yes |", out[2])
         self.assertIn("| 0 of 1 | 1 of 1 | 1 of 1 | yes | no |", out[3])
 
+    def test_matrix_ignores_session_only_results(self):
+        session = {"version": "2.1.346", "sessions": [], "disk": []}
+        out = ap.matrix([session, self._doc("2.1.346", False)]).splitlines()
+        self.assertEqual(len(out), 3)
+        self.assertTrue(out[2].startswith("| 2.1.346 |"))
+
     def test_workflow_secrets_are_fake_and_hosts_reserved(self):
         for w in ap.WORKFLOWS:
             if w.get("secret"):

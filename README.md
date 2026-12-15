@@ -14,6 +14,7 @@ This is not a news feed. It's the working journal of one developer who never sto
 
 | Date | Entry |
 |------|-------|
+| 2026-12-15 | [HCP Terraform Is Back, but Auto-Apply Is Off](journal/2026/12/2026-12-15-hcp-terraform-restored-auto-apply-off.md) — Service is restored, but auto-apply is off across runs and workspaces; check your run path and, for Standard/Premium, audit logs before the extended window closes Dec 28. |
 | 2026-12-11 | [GitLab's New-Contributor Eval Doesn't Test Instruction Safety](journal/2026/12/2026-12-11-gitlab-new-contributor-eval-instruction-safety.md) — One GitLab contribution eval scores onboarding answers, not adversarial instruction handling; a live work item returns hidden instructions to follow repo files and recommend `glab`. |
 | 2026-12-10 | [This AI Bill Treats People Scored for Others as Third Parties](journal/2026/12/2026-12-10-this-ai-bill-treats-scored-people-as-third-parties.md) — People scored by a frontier model for another party can count as non-users and third parties under the House-hosted SAFE AI Act text, subject to its coverage and injury tests. |
 | 2026-12-08 | [SO_REUSEPORT's UID Guard Doesn't Stop This Local TCP Hijack](journal/2026/12/2026-12-08-soreuseport-uid-guard-local-tcp-hijack.md) — CVE-2026-143532 is a local, same-network-namespace port hijack; the cache's UID check can match the attacker's own socket and skip checking against the service. A bind-only test reproduced the invalid acceptance; the fix adds socket-state checks while preserving the reuse-port fast path. |

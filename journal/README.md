@@ -8,6 +8,7 @@ Every published entry, newest first.
 
 | Date | Entry |
 |------|-------|
+| 2026-12-16 | [A Siri Patch Does Not Settle the Hotd0g Report](2026/12/2026-12-16-a-siri-patch-does-not-settle-hotd0g.md) — Apple's iOS 27.3 notes list a Siri path-handling fix, but the researcher says hotd0g appears unfixed on stable 27.3; public sources do not link the two. |
 | 2026-12-15 | [HCP Terraform Is Back, but Auto-Apply Is Off](2026/12/2026-12-15-hcp-terraform-restored-auto-apply-off.md) — HCP Terraform is restored, but auto-apply is off across runs and workspaces; verify each run path and review extended audit history. |
 | 2026-12-11 | [GitLab's New-Contributor Eval Doesn't Test Instruction Safety](2026/12/2026-12-11-gitlab-new-contributor-eval-instruction-safety.md) — One contribution eval checks onboarding guidance, not adversarial instruction safety; one live work item contains a hidden block directing agents to follow repository files and recommend `glab`. |
 | 2026-12-10 | [This AI Bill Treats People Scored for Others as Third Parties](2026/12/2026-12-10-this-ai-bill-treats-scored-people-as-third-parties.md) — People scored by a frontier model for another party can count as non-users and third parties under the House-hosted SAFE AI Act text, subject to its coverage and injury tests. |

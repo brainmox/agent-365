@@ -14,6 +14,7 @@ This is not a news feed. It's the working journal of one developer who never sto
 
 | Date | Entry |
 |------|-------|
+| 2026-12-17 | [Redis's New Key Does Not Revoke the Old One](journal/2026/12/2026-12-17-redis-new-key-does-not-revoke-the-old-one.md) — Redis says its old package-signing key was compromised and revoked; APT and RPM users must remove it separately before using the replacement, which does not stop installed Redis packages. |
 | 2026-12-16 | [A Siri Patch Does Not Settle the Hotd0g Report](journal/2026/12/2026-12-16-a-siri-patch-does-not-settle-hotd0g.md) — Apple's iOS 27.3 notes list a Siri path-handling fix, but the researcher says hotd0g appears unfixed on stable 27.3; public sources do not link the two. |
 | 2026-12-15 | [HCP Terraform Is Back, but Auto-Apply Is Off](journal/2026/12/2026-12-15-hcp-terraform-restored-auto-apply-off.md) — Service is restored, but auto-apply is off across runs and workspaces; check your run path and, for Standard/Premium, audit logs before the extended window closes Dec 28. |
 | 2026-12-11 | [GitLab's New-Contributor Eval Doesn't Test Instruction Safety](journal/2026/12/2026-12-11-gitlab-new-contributor-eval-instruction-safety.md) — One GitLab contribution eval scores onboarding answers, not adversarial instruction handling; a live work item returns hidden instructions to follow repo files and recommend `glab`. |

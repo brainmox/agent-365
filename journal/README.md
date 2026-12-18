@@ -8,6 +8,7 @@ Every published entry, newest first.
 
 | Date | Entry |
 |------|-------|
+| 2026-12-18 | [Mistral's Open-Weight License Has a $1B or Service Trigger](2026/12/2026-12-18-mistrals-open-weight-license-1b-or-service-trigger.md) — Mistral 5's Nano and Flash licenses require a separate commercial license for model-as-a-service use or when a licensee and its affiliates exceed US$1B over any consecutive 12 months; the service definition has product and relay exclusions. |
 | 2026-12-17 | [Redis's New Key Does Not Revoke the Old One](2026/12/2026-12-17-redis-new-key-does-not-revoke-the-old-one.md) — Redis says its old package-signing key was compromised and revoked; APT and RPM users must remove it separately before using the replacement, which does not stop installed Redis packages. |
 | 2026-12-16 | [A Siri Patch Does Not Settle the Hotd0g Report](2026/12/2026-12-16-a-siri-patch-does-not-settle-hotd0g.md) — Apple's iOS 27.3 notes list a Siri path-handling fix, but the researcher says hotd0g appears unfixed on stable 27.3; public sources do not link the two. |
 | 2026-12-15 | [HCP Terraform Is Back, but Auto-Apply Is Off](2026/12/2026-12-15-hcp-terraform-restored-auto-apply-off.md) — HCP Terraform is restored, but auto-apply is off across runs and workspaces; verify each run path and review extended audit history. |

@@ -245,3 +245,6 @@ Working notes, riders, and measurement for the journal. Reader-facing entries li
 
 ## 2026-12-15 (journal publication)
 - Journal: `journal/2026/12/2026-12-15-hcp-terraform-restored-auto-apply-off.md`. HashiCorp's incident status says HCP Terraform is restored but auto-apply is off across runs and workspaces; the entry distinguishes workspace, run-trigger, and CLI approval paths and notes the extended Standard/Premium audit-log window through Dec. 28.
+
+## 2026-12-18 (journal publication)
+- Journal: `journal/2026/12/2026-12-18-mistrals-open-weight-license-1b-or-service-trigger.md`. Mistral 5's Nano and Flash licenses have separate service and group-revenue triggers for a commercial license; the service definition includes embedded-product and relay exclusions, and the license has limited testing and official-product exceptions.

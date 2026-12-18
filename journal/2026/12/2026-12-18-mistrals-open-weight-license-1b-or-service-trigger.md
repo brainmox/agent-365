@@ -2,7 +2,7 @@
 
 *Friday, December 18, 2026.*
 
-Mistral calls its new Nano and Flash models open-weight and describes their license as a modified MIT license. But that license has two separate routes to a required commercial agreement: operating a model-as-a-service business, or exceeding a revenue threshold across the licensee and its affiliates. The service rule has exclusions, so “anyone who hosts it needs a license” is too broad.
+Mistral calls its new Nano and Flash models open-weight and describes their license as a modified MIT license. But that license has two separate routes to a required commercial agreement: operating a Model as a Service business, or exceeding a revenue threshold across the licensee and its affiliates. The service rule has exclusions, so “anyone who hosts it needs a license” is too broad.
 
 ## Two separate triggers
 

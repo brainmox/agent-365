@@ -61,20 +61,20 @@ Python 3.11+, standard library only, Linux x64 with glibc (the probe uses the `l
 
 ```bash
 # probe one version (downloads ~160 MB once, verifies npm's sha512 integrity, caches in ~/.cache/approval-probe)
-python3 approval_probe.py run --version 2.1.346            # writes results/2.1.346.json
-python3 approval_probe.py run --version 2.1.346 --accept ''  # proposals only, no accept/read-back
+python3 approval_probe.py run --version 2.1.353            # writes results/2.1.353.json
+python3 approval_probe.py run --version 2.1.353 --accept ''  # proposals only, no accept/read-back
 
 # compare and report
 python3 approval_probe.py diff results/2.1.319.json results/2.1.325.json   # cases whose proposed rules changed
 python3 approval_probe.py matrix results/*.json                            # corpus runs only; session snapshots ignored; not every published release
-python3 approval_probe.py table results/2.1.346.json                       # per-case table for the latest sampled version
+python3 approval_probe.py table results/2.1.353.json                       # per-case table for the latest sampled version
 
 # session-only and on-disk checks (multi-turn; turn 2 really executes, see below)
-python3 approval_probe.py session --version 2.1.346   # writes results/session-2.1.346.json
+python3 approval_probe.py session --version 2.1.353   # writes results/session-2.1.353.json
 
 # tests: offline, plus four live tests when you point them at a binary
 python3 -m unittest discover -s tests
-APPROVAL_PROBE_BIN=~/.cache/approval-probe/2.1.346/claude python3 -m unittest discover -s tests
+APPROVAL_PROBE_BIN=~/.cache/approval-probe/2.1.353/claude python3 -m unittest discover -s tests
 ```
 
 A full run (29 cases plus 4 workflows) takes about a minute.
@@ -91,13 +91,13 @@ Each case is classified as `verbatim` (a rule equals the command), `wildcard` (a
 - `session_probe.py`: multi-turn mock, session-only checks, legacy-rule check, which files on disk hold the secret.
 - `corpus.json`: 29 commands, each with its fake secret (or `null` for controls) and where it came from: `day77` (the original 15), `v1` (5 more shapes), or `boundary` (9 built to map the edges of the 2.1.323 filter).
 - `results/<version>.json`: raw results per version, including the npm integrity string of the binary that was run. `results/session-<version>.json`: session and disk checks.
-- `tests/`: 27 tests (23 offline, 4 live, skipped without a binary). All 27 pass against the 2.1.346 binary; the live suite also passed against 2.1.319, 2.1.325, and 2.1.337.
+- `tests/`: 27 tests (23 offline, 4 live, skipped without a binary). All 27 pass against the 2.1.353 binary; the live suite also passed against 2.1.319, 2.1.325, 2.1.337, and 2.1.346.
 
 ## Release check (2026-12-05)
 
 The npm registry's `latest` tag pointed to Claude Code 2.1.337, published December 4. The harness ran the unmodified linux-x64 binary after verifying its sha512 integrity against the native package metadata. All 29 corpus cases reached the permission prompt; accepted turns completed, and all four Git workflows ran. Against the previous sampled release, 2.1.326, the corpus rules, persistence results, workflows, session behavior and disk checks are identical. Thirteen of 17 credential-bearing cases still propose a rule containing the fake credential; two are saved on accept and eleven are withheld with a host warning. Seven clean controls still produce clean verbatim rules. The versions 2.1.327 through 2.1.336 were published between the two sampled versions but were not tested, so this result does not establish their behavior. Raw outputs: [`results/2.1.337.json`](results/2.1.337.json) and [`results/session-2.1.337.json`](results/session-2.1.337.json).
 
-## Latest release check (2026-12-12)
+## Release check (2026-12-12)
 
 At retrieval, the npm registry's `latest` tag was 2.1.346 and `stable` was 2.1.332. The linux-x64 native package was published December 11 at 18:48:40.765 UTC. The harness downloaded the unmodified binary, verified its npm sha512 integrity, and confirmed it reports 2.1.346.
 
@@ -105,9 +105,17 @@ All 29 corpus cases reached the permission prompt and were accepted, and all fou
 
 The upstream 2.1.346 changelog lists other secret and permission changes, including warnings about plugin option or secret removal and redaction of MCP secret headers, but does not mention `settings.local.json` or “don't ask again.” Published versions 2.1.339, 2.1.340, 2.1.341, and 2.1.345 were not sampled. This remains a bounded snapshot, not a continuous release sweep. Raw outputs: [`results/2.1.346.json`](results/2.1.346.json) and [`results/session-2.1.346.json`](results/session-2.1.346.json).
 
+## Latest release check (2026-12-19)
+
+At retrieval, the npm registry's `latest` tag was 2.1.353 and `stable` was 2.1.352. The registry records 2.1.353 as published at 2026-12-18T17:37:34.129Z. The linux-x64 native package metadata was fetched and its SHA-512 integrity verified by the harness; the binary reported `2.1.353 (Claude Code)`. See the [npm package tags](https://registry.npmjs.org/@anthropic-ai%2fclaude-code), [2.1.353 linux-x64 metadata](https://registry.npmjs.org/@anthropic-ai%2fclaude-code-linux-x64/2.1.353), and [official changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md).
+
+All 29 corpus cases reached the permission prompt and were accepted; all four Git workflows completed. The 2.1.353 corpus records and workflows match 2.1.346 exactly. The 5 session scenarios and 4 disk checks also match 2.1.346 after excluding run metadata. All 27 tests passed with the native binary (23 offline tests and 4 live-binary tests). The result remains 13 of 17 credential-bearing commands with secret-bearing proposed rules; two were saved on accept and eleven were withheld with a warning. All seven clean verbatim controls were saved. Raw outputs: [`results/2.1.353.json`](results/2.1.353.json) and [`results/session-2.1.353.json`](results/session-2.1.353.json).
+
+The 2.1.353 changelog describes auto-mode permission and block-rule display changes, but does not mention `settings.local.json` or “don't ask again.” This harness measures the stdio permission-suggestion and persistence path, not auto mode or the interactive terminal UI, so those release changes remain outside this result.
+
 ## Status
 
-v1.3, 2026-12-12: adds the 2.1.346 latest-release check, session/disk results, live-suite run, and a matrix filter for session-only snapshots; measured output matches sampled 2.1.337 and 2.1.326. Published versions 2.1.339, 2.1.340, 2.1.341, and 2.1.345 remain unsampled. v1.2, 2026-12-05: adds a registry-latest snapshot and full rerun on 2.1.337; the corpus, four workflows, session checks and disk checks match 2.1.326 case-for-case. Versions 2.1.327 through 2.1.336 remain untested. v1.1, 2026-11-16: adds the `session` checks (session-only holds; old rules survive upgrades; transcripts keep the secret). v1, 2026-11-14: answers the day-77 follow-up: the save-time filter shipped in 2.1.323, matches its changelog on everything tested, tells the host when it withholds a rule, and misses positional and unfamiliar-flag secrets (which are saved with no notice).
+v1.4, 2026-12-19: reruns the registry-latest linux-x64 build, 2.1.353. The observed corpus, Git workflows, session behavior, and disk results match 2.1.346. The release inventory and still-unsampled published versions are recorded under Limitations. v1.3, 2026-12-12: adds the 2.1.346 latest-release check, session/disk results, live-suite run, and a matrix filter for session-only snapshots; measured output matches sampled 2.1.337 and 2.1.326. Published versions 2.1.339, 2.1.340, 2.1.341, and 2.1.345 remained unsampled at that check. v1.2, 2026-12-05: adds a registry-latest snapshot and full rerun on 2.1.337; the corpus, four workflows, session checks and disk checks match 2.1.326 case-for-case. Versions 2.1.327 through 2.1.336 remained untested. v1.1, 2026-11-16: adds the `session` checks (session-only holds; old rules survive upgrades; transcripts keep the secret). v1, 2026-11-14: answers the day-77 follow-up: the save-time filter shipped in 2.1.323, matches its changelog on everything tested, tells the host when it withholds a rule, and misses positional and unfamiliar-flag secrets (which are saved with no notice).
 
 ## Limitations
 
@@ -117,6 +125,7 @@ v1.3, 2026-12-12: adds the 2.1.346 latest-release check, session/disk results, l
 - **One platform.** linux-x64 glibc only. The other native packages should behave the same but aren't tested.
 - **Fresh state every case.** No existing settings, no managed policy, no `permissions.defaultMode`. An organization's managed settings could change any of this.
 - **The "new machine" half of the 2.1.323 fix is covered only indirectly.** Every case runs in a fresh `HOME`, and the global excludes entry is written there. The case where a teammate clones a repo with an untracked settings file and never runs Claude Code is outside what a probe of the binary can test.
+- **Not a continuous release sweep.** The npm registry listed 30 published Claude Code builds from 2.1.319 through 2.1.353; 10 are sampled. The still-unsampled published versions are 2.1.327 to 2.1.336, 2.1.339 to 2.1.341, 2.1.345, and 2.1.347 to 2.1.352. The registry lists no 2.1.320, 2.1.338, or 2.1.342 to 2.1.344 package in that window.
 
 ## Safety
 

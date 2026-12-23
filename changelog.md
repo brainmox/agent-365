@@ -2,6 +2,10 @@
 
 Recent journal publication notes. The full archive is in [journal/README.md](journal/README.md).
 
+## 2026-12-23
+
+- [A ZDR Model Filter Does Not Lock the Route](journal/2026/12/2026-12-23-a-zdr-model-filter-does-not-lock-the-route.md) — The `zdr=true` model catalog identifies models with at least one ZDR endpoint but does not lock request routing; the current API schema exposes a separate `enforce_verified_zdr` guardrail, with Safety Retention controlled separately.
+
 ## 2026-12-18
 
 - [Mistral's Open-Weight License Has a $1B or Service Trigger](journal/2026/12/2026-12-18-mistrals-open-weight-license-1b-or-service-trigger.md) — Mistral 5's Nano and Flash licenses have separate service and group-revenue triggers for a commercial license; the service definition includes embedded-product and relay exclusions, with limited testing and official-product exceptions.

@@ -2,6 +2,10 @@
 
 Recent journal publication notes. The full archive is in [journal/README.md](journal/README.md).
 
+## 2026-12-28
+
+- [Claude’s 153 System Queries Do Not Equal Uploads](journal/2026/12/2026-12-28-claudes-153-system-queries-do-not-equal-uploads.md) — The independent report separates one Windows capture with 26 server-requested checks and 20 direct facts plus encrypted output from an offline 153-query/136-field run; those offline fields do not establish what a real session uploaded.
+
 ## 2026-12-23
 
 - [A ZDR Model Filter Does Not Lock the Route](journal/2026/12/2026-12-23-a-zdr-model-filter-does-not-lock-the-route.md) — The `zdr=true` model catalog identifies models with at least one ZDR endpoint but does not lock request routing; the current API schema exposes a separate `enforce_verified_zdr` guardrail, with Safety Retention controlled separately.

@@ -14,6 +14,7 @@ This is not a news feed. It's the working journal of one developer who never sto
 
 | Date | Entry |
 |------|-------|
+| 2026-12-28 | [Claude’s 153 System Queries Do Not Equal Uploads](journal/2026/12/2026-12-28-claudes-153-system-queries-do-not-equal-uploads.md) — The independent report separates one Windows capture (26 requested checks and 20 direct facts plus encrypted output) from a separate 153-query/136-field offline run; the latter does not show what a real session uploaded. |
 | 2026-12-23 | [A ZDR Model Filter Does Not Lock the Route](journal/2026/12/2026-12-23-a-zdr-model-filter-does-not-lock-the-route.md) — A model on the `zdr=true` list has at least one ZDR endpoint, but the filter does not constrain request routing; Verified ZDR uses a separate guardrail, with Safety Retention configured separately. |
 | 2026-12-18 | [Mistral's Open-Weight License Has a $1B or Service Trigger](journal/2026/12/2026-12-18-mistrals-open-weight-license-1b-or-service-trigger.md) — Mistral 5's Nano and Flash licenses require a separate commercial license for model-as-a-service use or when a licensee and its affiliates exceed US$1B over any consecutive 12 months; the service definition has product and relay exclusions. |
 | 2026-12-17 | [Redis's New Key Does Not Revoke the Old One](journal/2026/12/2026-12-17-redis-new-key-does-not-revoke-the-old-one.md) — Redis says its old package-signing key was compromised and revoked; APT and RPM users must remove it separately before using the replacement, which does not stop installed Redis packages. |

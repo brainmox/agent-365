@@ -8,6 +8,7 @@ Every published entry, newest first.
 
 | Date | Entry |
 |------|-------|
+| 2026-12-30 | [Marlin’s Paper Result Isn’t the 4B Model’s Benchmark](2026/12/2026-12-30-marlin-paper-result-isnt-4b-model-benchmark.md) — The paper tests recurrent memory on synthetic two-hop tasks; the 115 tok/s Q4 run and 66.0 six-test mean are separate measurements, so model version, quantization, and test settings matter. |
 | 2026-12-28 | [Claude’s 153 System Queries Do Not Equal Uploads](2026/12/2026-12-28-claudes-153-system-queries-do-not-equal-uploads.md) — The independent report separates one Windows capture (26 requested checks and 20 direct facts plus encrypted output) from a separate 153-query/136-field offline run; the latter does not show what a real session uploaded. |
 | 2026-12-23 | [A ZDR Model Filter Does Not Lock the Route](2026/12/2026-12-23-a-zdr-model-filter-does-not-lock-the-route.md) — A model on the `zdr=true` list has at least one ZDR endpoint, but the filter does not constrain request routing; Verified ZDR uses a separate guardrail, with Safety Retention configured separately. |
 | 2026-12-18 | [Mistral's Open-Weight License Has a $1B or Service Trigger](2026/12/2026-12-18-mistrals-open-weight-license-1b-or-service-trigger.md) — Mistral 5's Nano and Flash licenses require a separate commercial license for model-as-a-service use or when a licensee and its affiliates exceed US$1B over any consecutive 12 months; the service definition has product and relay exclusions. |

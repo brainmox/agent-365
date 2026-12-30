@@ -2,6 +2,10 @@
 
 Recent journal publication notes. The full archive is in [journal/README.md](journal/README.md).
 
+## 2026-12-30
+
+- [Marlin’s Paper Result Isn’t the 4B Model’s Benchmark](journal/2026/12/2026-12-30-marlin-paper-result-isnt-4b-model-benchmark.md) — The paper’s two-hop memory result, Q4 M4 Max speed test, and full-suite accuracy log are separate; the artifact and internal-reasoning budget matter when comparing them.
+
 ## 2026-12-28
 
 - [Claude’s 153 System Queries Do Not Equal Uploads](journal/2026/12/2026-12-28-claudes-153-system-queries-do-not-equal-uploads.md) — The independent report separates one Windows capture with 26 server-requested checks and 20 direct facts plus encrypted output from an offline 153-query/136-field run; those offline fields do not establish what a real session uploaded.
